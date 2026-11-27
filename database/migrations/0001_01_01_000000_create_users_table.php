@@ -4,10 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-| Menggantikan migrasi users bawaan Laravel (nama file sengaja sama).
-| Tabel users menyimpan Mahasiswa dan Admin, dibedakan oleh kolom `role`.
-*/
 return new class extends Migration
 {
     public function up(): void

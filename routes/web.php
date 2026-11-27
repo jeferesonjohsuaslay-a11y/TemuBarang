@@ -7,15 +7,7 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Middleware\HanyaAdmin;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Rute TemuBarang
-|--------------------------------------------------------------------------
-| 1. Tamu (belum login)  : hanya halaman login & registrasi.
-| 2. Pengguna login      : beranda, laporan, pencarian, laporan saya.
-| 3. Admin               : dashboard admin (dijaga middleware HanyaAdmin).
-| Tamu yang membuka halaman lain otomatis diarahkan ke halaman login.
-*/
+// alur
 
 // 1. Tamu
 Route::middleware('guest')->group(function () {

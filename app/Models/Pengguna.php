@@ -64,9 +64,7 @@ class Pengguna extends Authenticatable
         return $model;
     }
 
-    /* ---------------------------------------------------------------
-    | Method yang berperilaku BERBEDA di tiap kelas turunan (polymorphism)
-     * ------------------------------------------------------------- */
+// polimorphism
 
     public function getPeran(): string
     {

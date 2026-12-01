@@ -25,7 +25,7 @@ class SimpanLaporanRequest extends FormRequest
             'kategori_id' => ['required', 'exists:kategori,id'],
             'nama_barang' => ['required', 'string', 'max:100'],
             'deskripsi' => ['required', 'string', 'max:1000'],
-            'lokasi' => ['required', 'string', 'max:150'],
+            'lokasi' => ['nullable', 'string', 'max:150'],
             'tanggal_kejadian' => ['required', 'date', 'before_or_equal:today'],
             'kontak' => ['required', 'string', 'max:30', 'regex:/^[0-9+\s\-]{9,20}$/'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],

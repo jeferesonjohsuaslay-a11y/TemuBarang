@@ -26,14 +26,14 @@
     @endif
 
     <div class="field">
-        <label for="nama_barang">Nama barang</label>
+        <label for="nama_barang" class="wajib">Nama barang</label>
         <input type="text" id="nama_barang" name="nama_barang" value="{{ old('nama_barang', $laporan->nama_barang) }}" maxlength="100" placeholder="Contoh: Dompet kulit cokelat" required
-               class="{{ $errors->has('nama_barang') ? 'input--galat' : '' }}">
+            class="{{ $errors->has('nama_barang') ? 'input--galat' : '' }}">
         @error('nama_barang') <p class="field__galat">{{ $message }}</p> @enderror
     </div>
 
     <div class="field">
-        <label for="kategori_id">Kategori</label>
+        <label for="kategori_id" class="wajib">Kategori</label>
         <select id="kategori_id" name="kategori_id" required class="{{ $errors->has('kategori_id') ? 'input--galat' : '' }}">
             <option value="">Pilih kategori</option>
             @foreach ($kategori as $k)
@@ -44,25 +44,25 @@
     </div>
 
     <div class="field">
-        <label for="deskripsi">Deskripsi</label>
+        <label for="deskripsi" class="wajib">Deskripsi</label>
         <textarea id="deskripsi" name="deskripsi" rows="4" maxlength="1000" required
-                  placeholder="Warna, merek, ciri khusus, isi barang. Jangan tulis nomor kartu atau data pribadi yang sensitif."
-                  class="{{ $errors->has('deskripsi') ? 'input--galat' : '' }}">{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
+            placeholder="Warna, merek, ciri khusus, isi barang. Jangan tulis nomor kartu atau data pribadi yang sensitif."
+            class="{{ $errors->has('deskripsi') ? 'input--galat' : '' }}">{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
         @error('deskripsi') <p class="field__galat">{{ $message }}</p> @enderror
     </div>
 
     <div class="baris-2">
         <div class="field">
-            <label for="lokasi" data-label="lokasi">{{ $laporan->getLabelLokasi() }}</label>
-            <input type="text" id="lokasi" name="lokasi" value="{{ old('lokasi', $laporan->lokasi) }}" maxlength="150" placeholder="Contoh: Perpustakaan lantai 2" required
-                   class="{{ $errors->has('lokasi') ? 'input--galat' : '' }}">
+            <label for="lokasi" data-label="lokasi">{{ $laporan->getLabelLokasi() }} <span class="opsional">(opsional)</span></label>
+            <input type="text" id="lokasi" name="lokasi" value="{{ old('lokasi', $laporan->lokasi) }}" maxlength="150" placeholder="Contoh: Perpustakaan lantai 2"
+                class="{{ $errors->has('lokasi') ? 'input--galat' : '' }}">
             @error('lokasi') <p class="field__galat">{{ $message }}</p> @enderror
         </div>
         <div class="field">
             <label for="tanggal_kejadian" data-label="tanggal">{{ $laporan->getLabelTanggal() }}</label>
             <input type="date" id="tanggal_kejadian" name="tanggal_kejadian" max="{{ now()->toDateString() }}"
-                   value="{{ old('tanggal_kejadian', $laporan->tanggal_kejadian?->toDateString() ?? now()->toDateString()) }}" required
-                   class="{{ $errors->has('tanggal_kejadian') ? 'input--galat' : '' }}">
+                value="{{ old('tanggal_kejadian', $laporan->tanggal_kejadian?->toDateString() ?? now()->toDateString()) }}" required
+                class="{{ $errors->has('tanggal_kejadian') ? 'input--galat' : '' }}">
             @error('tanggal_kejadian') <p class="field__galat">{{ $message }}</p> @enderror
         </div>
     </div>
@@ -70,8 +70,8 @@
     <div class="field">
         <label for="kontak">Nomor kontak (WhatsApp)</label>
         <input type="tel" id="kontak" name="kontak" inputmode="tel" placeholder="08xxxxxxxxxx" required
-               value="{{ old('kontak', $laporan->kontak ?? auth()->user()->no_hp) }}"
-               class="{{ $errors->has('kontak') ? 'input--galat' : '' }}">
+            value="{{ old('kontak', $laporan->kontak ?? auth()->user()->no_hp) }}"
+            class="{{ $errors->has('kontak') ? 'input--galat' : '' }}">
         <p class="field__bantu" data-label="kontak">{{ $laporan->getPetunjukKontak() }}</p>
         @error('kontak') <p class="field__galat">{{ $message }}</p> @enderror
     </div>

@@ -2,7 +2,11 @@
 @section('judul', $laporan->nama_barang)
 
 @section('isi')
-    <a href="{{ route('laporan.index') }}" class="kembali"><x-icon name="arrow-left" :size="18" /> Semua laporan</a>
+    @if (auth()->user()->isAdmin())
+        <a href="{{ route('admin.dashboard') }}" class="kembali"><x-icon name="arrow-left" :size="18" /> Dashboard admin</a>
+    @else
+        <a href="{{ route('laporan.index') }}" class="kembali"><x-icon name="arrow-left" :size="18" /> Semua laporan</a>
+    @endif
 
     <article class="detail">
         <div class="detail__foto">
@@ -27,7 +31,7 @@
 
             <dl class="info">
                 <div><dt><x-icon name="package" :size="18" /> Kategori</dt><dd>{{ $laporan->kategori->ikon ?? '' }} {{ $laporan->kategori->nama ?? '-' }}</dd></div>
-                <div><dt><x-icon name="pin" :size="18" /> {{ $laporan->getLabelLokasi() }}</dt><dd>{{ $laporan->lokasi }}</dd></div>
+                <div><dt><x-icon name="pin" :size="18" /> {{ $laporan->getLabelLokasi() }}</dt><dd>{{ $laporan->lokasi ?: '-' }}</dd></div>
                 <div><dt><x-icon name="calendar" :size="18" /> {{ $laporan->getLabelTanggal() }}</dt><dd>{{ $laporan->tanggal_kejadian->translatedFormat('l, d F Y') }}</dd></div>
                 <div><dt><x-icon name="user" :size="18" /> Dilaporkan</dt><dd>{{ $laporan->created_at->diffForHumans() }}</dd></div>
             </dl>

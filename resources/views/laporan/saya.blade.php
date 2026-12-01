@@ -43,14 +43,14 @@
                                     <a href="{{ route('laporan.edit', $item) }}" class="tombol tombol--ghost tombol--kecil">Ubah</a>
                                     @unless ($item->sudahSelesai())
                                         <form method="POST" action="{{ route('laporan.status', $item) }}"
-                                              data-konfirmasi="Tandai &quot;{{ $item->nama_barang }}&quot; sebagai selesai?" data-tombol="Ya, tandai selesai" data-gaya="utama">
+                                            data-konfirmasi="Tandai &quot;{{ $item->nama_barang }}&quot; sebagai selesai?" data-tombol="Ya, tandai selesai" data-gaya="utama">
                                             @csrf @method('PATCH')
                                             <input type="hidden" name="status" value="selesai">
                                             <button class="tombol tombol--ghost tombol--kecil">Selesai</button>
                                         </form>
                                     @endunless
                                     <form method="POST" action="{{ route('laporan.destroy', $item) }}"
-                                          data-konfirmasi="Hapus laporan &quot;{{ $item->nama_barang }}&quot;? Laporan yang dihapus tidak bisa dikembalikan." data-tombol="Ya, hapus">
+                                        data-konfirmasi="Hapus laporan &quot;{{ $item->nama_barang }}&quot;? Laporan yang dihapus tidak bisa dikembalikan." data-tombol="Ya, hapus">
                                         @csrf @method('DELETE')
                                         <button class="tombol tombol--bahaya-garis tombol--kecil">Hapus</button>
                                     </form>

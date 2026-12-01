@@ -2,7 +2,8 @@
 @section('judul', 'Buat laporan')
 
 @section('isi')
-    <a href="{{ url()->previous() === url()->current() ? route('home') : url()->previous() }}" class="kembali"><x-icon name="arrow-left" :size="18" /> Kembali</a>
+    @php $halamanKembali = auth()->user()->isAdmin() ? route('admin.dashboard') : route('home'); @endphp
+    <a href="{{ url()->previous() === url()->current() ? $halamanKembali : url()->previous() }}" class="kembali"><x-icon name="arrow-left" :size="18" /> Kembali</a>
     <div class="judul-halaman">
         <div>
             <h1>Buat laporan</h1>
@@ -14,7 +15,7 @@
         @include('laporan._form', [
             'aksi' => route('laporan.store'),
             'metode' => 'POST',
-            'batal' => route('home'),
+            'batal' => $halamanKembali,
         ])
     </div>
 @endsection

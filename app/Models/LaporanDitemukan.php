@@ -56,10 +56,11 @@ class LaporanDitemukan extends LaporanBarang
     /** Deskripsi polimorfik: kalimat ringkas dari sudut pandang penemu. */
     public function getDeskripsi(): string
     {
+        // Lokasi opsional, jadi kalimatnya disesuaikan bila tidak diisi.
         return sprintf(
-            '%s ditemukan di %s pada %s. %s',
+            '%s ditemukan%s pada %s. %s',
             $this->nama_barang,
-            $this->lokasi,
+            $this->lokasi ? ' di ' . $this->lokasi : '',
             $this->tanggal_kejadian?->translatedFormat('d F Y'),
             $this->deskripsi
         );

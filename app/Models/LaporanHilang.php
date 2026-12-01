@@ -50,10 +50,11 @@ class LaporanHilang extends LaporanBarang
     /** Deskripsi polimorfik: kalimat ringkas dari sudut pandang pemilik. */
     public function getDeskripsi(): string
     {
+        // Lokasi opsional, jadi kalimatnya disesuaikan bila tidak diisi.
         return sprintf(
-            '%s hilang di %s pada %s. %s',
+            '%s hilang%s pada %s. %s',
             $this->nama_barang,
-            $this->lokasi,
+            $this->lokasi ? ' di ' . $this->lokasi : '',
             $this->tanggal_kejadian?->translatedFormat('d F Y'),
             $this->deskripsi
         );

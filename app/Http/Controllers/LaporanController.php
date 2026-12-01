@@ -20,9 +20,16 @@ use Illuminate\View\View;
  */
 class LaporanController extends Controller
 {
-    /** Semua laporan + pencarian dan filter. */
-    public function index(Request $request): View
+    /**
+     * Semua laporan + pencarian dan filter (khusus mahasiswa).
+     * Admin memakai daftar laporan di dashboard-nya sendiri.
+     */
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($request->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         $filter = $request->only(['q', 'jenis', 'kategori', 'status', 'lokasi', 'dari', 'sampai']);
 
         return view('laporan.index', [

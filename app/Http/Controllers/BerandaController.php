@@ -4,12 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use App\Models\LaporanBarang;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BerandaController extends Controller
 {
-    public function index(): View
+    /** Beranda mahasiswa. Admin diarahkan ke dashboard miliknya. */
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($request->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         $jumlah = LaporanBarang::selectRaw('status, count(*) as total')
             ->groupBy('status')
             ->pluck('total', 'status');

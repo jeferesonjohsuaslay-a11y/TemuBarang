@@ -12,7 +12,8 @@
 
     <header class="navbar">
         <div class="wadah navbar__isi">
-            <a href="{{ route('home') }}" class="merek" aria-label="TemuBarang, ke beranda">
+            {{-- Admin tidak punya menu Beranda, jadi logo mengarah ke dashboard admin. --}}
+            <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('home') }}" class="merek" aria-label="TemuBarang, ke halaman utama">
                 <span class="merek__tag" aria-hidden="true"></span>
                 <span class="merek__nama">TemuBarang</span>
             </a>
@@ -22,11 +23,14 @@
             </button>
 
             <nav class="navbar__menu" id="menu-utama" aria-label="Menu utama">
-                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'aktif' : '' }}">Beranda</a>
-                <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.index', 'laporan.show') ? 'aktif' : '' }}">Semua laporan</a>
-                <a href="{{ route('laporan.saya') }}" class="{{ request()->routeIs('laporan.saya', 'laporan.edit') ? 'aktif' : '' }}">Laporan saya</a>
+                {{-- Admin cuma 2 yaitu dashboard dan laporan saya --}}
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'aktif' : '' }}">Dashboard admin</a>
+                    <a href="{{ route('laporan.saya') }}" class="{{ request()->routeIs('laporan.saya', 'laporan.edit') ? 'aktif' : '' }}">Laporan saya</a>
+                @else
+                    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'aktif' : '' }}">Beranda</a>
+                    <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.index', 'laporan.show') ? 'aktif' : '' }}">Semua laporan</a>
+                    <a href="{{ route('laporan.saya') }}" class="{{ request()->routeIs('laporan.saya', 'laporan.edit') ? 'aktif' : '' }}">Laporan saya</a>
                 @endif
 
                 <div class="navbar__aksi">

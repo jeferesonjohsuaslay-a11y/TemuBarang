@@ -15,7 +15,9 @@
         </div>
         <p class="kartu__ringkas">{{ $laporan->getRingkasan() }}</p>
         <ul class="meta">
-            <li><x-icon name="pin" :size="16" /> {{ $laporan->lokasi }}</li>
+            @if ($laporan->lokasi)
+                <li><x-icon name="pin" :size="16" /> {{ $laporan->lokasi }}</li>
+            @endif
             <li><x-icon name="calendar" :size="16" /> {{ $laporan->tanggal_kejadian->translatedFormat('d M Y') }}</li>
         </ul>
     </div>

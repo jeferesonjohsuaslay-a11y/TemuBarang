@@ -12,7 +12,7 @@ use Illuminate\View\View;
 
 /**
  * Registrasi, login, dan logout.
- * Kata sandi di-hash otomatis oleh cast 'hashed' pada model Pengguna.
+ * Kata sandi di-hash otomatis oleh cast 'hashed' pada pengguna
  */
 class AuthController extends Controller
 {
@@ -42,6 +42,7 @@ class AuthController extends Controller
         return redirect()->intended(route($pengguna->getHalamanUtama()));
     }
 
+    // daftar akun
     public function formRegistrasi(): View
     {
         return view('auth.register');

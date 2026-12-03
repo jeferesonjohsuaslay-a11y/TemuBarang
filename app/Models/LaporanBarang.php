@@ -57,7 +57,7 @@ class LaporanBarang extends Model implements DapatDideskripsikan
     }
 
     /* ---------------------------------------------------------------
-     | Memilih kelas turunan yang tepat
+    | Memilih kelas turunan yang tepat
      * ------------------------------------------------------------- */
 
     public static function kelasUntukJenis(?string $jenis): string
@@ -100,7 +100,7 @@ class LaporanBarang extends Model implements DapatDideskripsikan
     }
 
     /* ---------------------------------------------------------------
-     | Relasi
+    | Relasi
      * ------------------------------------------------------------- */
 
     public function pelapor(): BelongsTo
@@ -114,7 +114,7 @@ class LaporanBarang extends Model implements DapatDideskripsikan
     }
 
     /* ---------------------------------------------------------------
-     | Method pencarian & pengelolaan
+    | Method pencarian & pengelolaan
      * ------------------------------------------------------------- */
 
     /**
@@ -128,7 +128,7 @@ class LaporanBarang extends Model implements DapatDideskripsikan
             ->when($filter['q'] ?? null, function ($query, $kata) {
                 $query->where(function ($w) use ($kata) {
                     $w->where('nama_barang', 'like', "%{$kata}%")
-                      ->orWhere('deskripsi', 'like', "%{$kata}%");
+                    ->orWhere('deskripsi', 'like', "%{$kata}%");
                 });
             })
             ->when($filter['jenis'] ?? null, fn ($q, $v) => $q->where('jenis', $v))
@@ -224,8 +224,8 @@ class LaporanBarang extends Model implements DapatDideskripsikan
     }
 
     /* ---------------------------------------------------------------
-     | Method yang di-OVERRIDE oleh kelas turunan (polymorphism).
-     | Isi di bawah ini hanya nilai bawaan untuk kelas induk.
+    | Method yang di-OVERRIDE oleh kelas turunan (polymorphism).
+    | Isi di bawah ini hanya nilai bawaan untuk kelas induk.
      * ------------------------------------------------------------- */
 
     public function getJenis(): string

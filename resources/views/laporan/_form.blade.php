@@ -68,7 +68,7 @@
     </div>
 
     <div class="field">
-        <label for="kontak">Nomor kontak (WhatsApp)</label>
+        <label for="kontak" class="wajib">Nomor kontak (WhatsApp)</label>
         <input type="tel" id="kontak" name="kontak" inputmode="tel" placeholder="08xxxxxxxxxx" required
             value="{{ old('kontak', $laporan->kontak ?? auth()->user()->no_hp) }}"
             class="{{ $errors->has('kontak') ? 'input--galat' : '' }}">

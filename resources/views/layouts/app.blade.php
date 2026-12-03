@@ -23,11 +23,11 @@
             </button>
 
             <nav class="navbar__menu" id="menu-utama" aria-label="Menu utama">
-                {{-- Admin cuma 2 yaitu dashboard dan laporan saya --}}
+                {{-- Admin --}}
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'aktif' : '' }}">Dashboard admin</a>
                     <a href="{{ route('laporan.saya') }}" class="{{ request()->routeIs('laporan.saya', 'laporan.edit') ? 'aktif' : '' }}">Laporan saya</a>
-                @else
+                @else {{-- mahasiswa --}}
                     <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'aktif' : '' }}">Beranda</a>
                     <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.index', 'laporan.show') ? 'aktif' : '' }}">Semua laporan</a>
                     <a href="{{ route('laporan.saya') }}" class="{{ request()->routeIs('laporan.saya', 'laporan.edit') ? 'aktif' : '' }}">Laporan saya</a>
@@ -37,6 +37,7 @@
                     <a href="{{ route('laporan.create') }}" class="tombol tombol--utama tombol--kecil">
                         <x-icon name="plus" :size="18" /> Buat laporan
                     </a>
+                    {{-- inisial di profil --}}
                     <div class="akun">
                         <span class="akun__avatar" aria-hidden="true">{{ auth()->user()->getInisial() }}</span>
                         <span class="akun__info">
@@ -44,6 +45,7 @@
                             <small>{{ auth()->user()->getPeran() }}</small>
                         </span>
                     </div>
+                    
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="tombol tombol--ghost tombol--kecil" title="Keluar">

@@ -27,7 +27,7 @@
             <h3>Tidak ada laporan</h3>
             <p>Belum ada laporan yang cocok dengan filter ini.</p>
         </div>
-    @else
+    @else   
         <div class="tabel-bungkus">
             <table class="tabel">
                 <thead>
@@ -64,7 +64,7 @@
                                     <a href="{{ route('laporan.show', $item) }}" class="tombol tombol--ghost tombol--kecil">Lihat</a>
                                     <a href="{{ route('laporan.edit', $item) }}" class="tombol tombol--ghost tombol--kecil">Ubah</a>
                                     <form method="POST" action="{{ route('laporan.destroy', $item) }}"
-                                          data-konfirmasi="Hapus laporan &quot;{{ $item->nama_barang }}&quot;? Gunakan ini untuk laporan yang tidak sesuai atau tidak pantas." data-tombol="Ya, hapus">
+                                        data-konfirmasi="Hapus laporan &quot;{{ $item->nama_barang }}&quot;? Gunakan ini untuk laporan yang tidak sesuai atau tidak pantas." data-tombol="Ya, hapus">
                                         @csrf @method('DELETE')
                                         <button class="tombol tombol--bahaya-garis tombol--kecil">Hapus</button>
                                     </form>

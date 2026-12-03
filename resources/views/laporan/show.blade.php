@@ -46,7 +46,7 @@
                 @else
                     @if ($laporan->nomorWhatsapp())
                         <a class="tombol tombol--wa" target="_blank" rel="noopener"
-                           href="https://wa.me/{{ $laporan->nomorWhatsapp() }}?text={{ rawurlencode('Halo, saya melihat laporan "' . $laporan->nama_barang . '" di TemuBarang.') }}">
+                            href="https://wa.me/{{ $laporan->nomorWhatsapp() }}?text={{ rawurlencode('Halo, saya melihat laporan "' . $laporan->nama_barang . '" di TemuBarang.') }}">
                             <x-icon name="message" :size="18" /> {{ $laporan->getTeksHubungi() }} lewat WhatsApp
                         </a>
                     @endif
